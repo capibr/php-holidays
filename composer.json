@@ -1,0 +1,80 @@
+{
+    "name": "capibr/holidays",
+    "description": "Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano a partir de 1950.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "capibr",
+        "feriados",
+        "feriado nacional",
+        "feriado estadual",
+        "ponto facultativo",
+        "brasil",
+        "brazil",
+        "holidays",
+        "public holidays",
+        "brazilian holidays",
+        "calendário",
+        "calendar",
+        "páscoa",
+        "easter",
+        "php"
+    ],
+    "homepage": "https://capibr.github.io/bibliotecas/holidays",
+    "authors": [
+        {
+            "name": "Felipe Sauer",
+            "homepage": "https://github.com/felipesauer",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/capibr/br/issues",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/holidays",
+        "docs": "https://capibr.github.io/bibliotecas/holidays",
+        "security": "https://github.com/capibr/br/security/policy"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/felipesauer"
+        }
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "infection/infection": "^0.32.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Capibr\\Holidays\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Capibr\\Holidays\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest --coverage --strict-coverage --min=100",
+        "test:coverage": "php -d pcov.enabled=1 vendor/bin/pest --coverage --strict-coverage --min=100",
+        "test:mutation": "bash scripts/mutation.sh",
+        "test:parity": "pest tests/Unit/ParityTest.php",
+        "analyse": "phpstan analyse",
+        "format": "php-cs-fixer fix",
+        "format:check": "php-cs-fixer fix --dry-run --diff",
+        "generate": "php scripts/generate.php"
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "infection/extension-installer": true
+        }
+    }
+}
